@@ -1,5 +1,1 @@
-streamlit
-plotly
-pandas
-numpy
-matplotlib
+flask
