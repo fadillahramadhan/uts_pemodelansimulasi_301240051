@@ -6,19 +6,6 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 import traceback
 from werkzeug.exceptions import HTTPException
 
-@app.errorhandler(Exception)
-def debug_error(e):
-    if isinstance(e, HTTPException):
-        return e
-    return "<pre>" + traceback.format_exc() + "</pre>", 500
-def load_data():
-    rows = []
-    with open(os.path.join(BASE, "p0_provinsi_2026_maret.csv"), encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            rows.append({"provinsi": r["provinsi"], "total": float(r["total"])})
-    return rows
-DATA = load_data()
-
 def simulate(P0, N0, years, c_target, a, b, r_jatuh, r_keluar,
              c0=0.5, ramp_years=3, dt=0.25, start_year=2026):
     steps = int(years / dt)
