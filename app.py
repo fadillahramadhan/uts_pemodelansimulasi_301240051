@@ -3,7 +3,14 @@ from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 BASE = os.path.dirname(os.path.abspath(__file__))
+import traceback
+from werkzeug.exceptions import HTTPException
 
+@app.errorhandler(Exception)
+def debug_error(e):
+    if isinstance(e, HTTPException):
+        return e
+    return "<pre>" + traceback.format_exc() + "</pre>", 500
 def load_data():
     rows = []
     with open(os.path.join(BASE, "p0_provinsi_2026_maret.csv"), encoding="utf-8") as f:
